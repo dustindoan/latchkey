@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Password for {{ name }}{% endblock %}
+{% block main %}
+		<h1>Password for {{ name }}</h1>
+		<p class="once"><strong>This password is shown once.</strong> Enter it on the device now. If you lose it, remove {{ name }} and add it again.</p>
+
+		<dl>
+			{% for label, value in [("Server", server), ("Username", person.username), ("Password", password)] %}
+			<div>
+				<dt>{{ label }}</dt>
+				<dd id="{{ label | lower }}">{{ value }}</dd>
+				<button type="button" class="copy" data-copy="{{ label | lower }}" aria-label="Copy the {{ label | lower }}" hidden>Copy</button>
+			</div>
+			{% endfor %}
+		</dl>
+
+		<h2>Where to enter it</h2>
+		<details open>
+			<summary>iPhone or iPad</summary>
+			<p>Settings → Apps → Contacts → Contacts Accounts → Add Account → Other → Add CardDAV Account.</p>
+		</details>
+		<details>
+			<summary>Mac</summary>
+			<p>System Settings → Internet Accounts → Add Account → Add Other Account → CardDAV account. Choose Manual as the account type.</p>
+		</details>
+		<details>
+			<summary>Android</summary>
+			<p>Install DAVx⁵, then Add account → Login with URL and user name. The address is https://{{ server }}.</p>
+		</details>
+		<details>
+			<summary>A contacts web page</summary>
+			<p>Sign in with the username and password above.</p>
+		</details>
+
+		<p><a class="button" href="/">Done</a></p>
+{% endblock %}

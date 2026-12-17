@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}
+		<h1>Device passwords</h1>
+		<p>Each phone or computer that uses your contacts gets a password of its own. If you lose one, remove it here and the others carry on.</p>
+
+		<form class="add" method="post" action="/devices">
+			<label for="name">Add a device</label>
+			<div class="row">
+				<input id="name" name="name" value="{{ name }}" maxlength="{{ name_length }}" placeholder="iPhone" autocomplete="off" required{% if error %} aria-invalid="true" aria-describedby="error"{% endif %}>
+				<button>Create password</button>
+			</div>
+			{% if error %}<p id="error" class="error" role="alert">{{ error }}</p>{% endif %}
+		</form>
+
+		<h2>Your devices</h2>
+		{% if devices %}
+		<ul class="devices">
+			{% for device in devices %}
+			<li>
+				<div>
+					<strong>{{ device.name }}</strong>
+					<span>Added {{ device.added | day }}{% if device.last_used %}, last used {{ device.last_used | day }}{% else %}, never used{% endif %}</span>
+				</div>
+				<details>
+					<summary aria-label="Remove {{ device.name }}">Remove</summary>
+					<form method="post" action="/devices/{{ device.id }}/remove">
+						<p>{{ device.name }} will stop syncing. Contacts already on it may stay there.</p>
+						<button class="danger">Remove {{ device.name }}</button>
+					</form>
+				</details>
+			</li>
+			{% endfor %}
+		</ul>
+		{% else %}
+		<p class="quiet">None yet.</p>
+		{% endif %}
+
+		<footer>Signed in as {{ person.username }}</footer>
+{% endblock %}
